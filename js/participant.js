@@ -16,7 +16,7 @@ const prizeList = document.getElementById("prize-list");
 let studentId = localStorage.getItem(STORAGE_KEY) || "";
 let currentState = null;
 let selectedPrizeId = null;
-let lastSyncedRoundId = null;
+let lastSyncedKey = null;
 let isSubmitting = false;
 
 function showEntry() {
@@ -42,7 +42,7 @@ joinBtn.addEventListener("click", () => {
   studentId = normalized;
   localStorage.setItem(STORAGE_KEY, studentId);
   selectedPrizeId = null;
-  lastSyncedRoundId = null;
+  lastSyncedKey = null;
   showVoteView();
 });
 
@@ -52,18 +52,18 @@ studentIdInput.addEventListener("keydown", (e) => {
 
 editIdBtn.addEventListener("click", () => {
   selectedPrizeId = null;
-  lastSyncedRoundId = null;
+  lastSyncedKey = null;
   showEntry();
 });
 
-async function syncMyVote(roundId) {
+async function syncMyVote(roundId, syncKey) {
   if (!studentId) return;
-  lastSyncedRoundId = roundId;
+  lastSyncedKey = syncKey;
   selectedPrizeId = null;
   render();
   try {
     const existing = await getMyVote(roundId, studentId);
-    if (lastSyncedRoundId === roundId) {
+    if (lastSyncedKey === syncKey) {
       selectedPrizeId = existing;
       render();
     }
@@ -112,8 +112,9 @@ function updateBanner(phase, isPastWinner) {
 function render() {
   if (!studentId || !currentState) return;
 
-  if (lastSyncedRoundId !== currentState.currentRoundId) {
-    syncMyVote(currentState.currentRoundId);
+  const syncKey = `${currentState.currentRoundId}:${currentState.resetAt}`;
+  if (lastSyncedKey !== syncKey) {
+    syncMyVote(currentState.currentRoundId, syncKey);
     return;
   }
 
