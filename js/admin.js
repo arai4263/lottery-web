@@ -6,7 +6,8 @@ import {
   startVoting,
   hideAndScheduleClose,
   drawWinner,
-  calculateRatios
+  calculateRatios,
+  resetAllDemoData
 } from "./lottery-service.js";
 
 const adminRoundBadge = document.getElementById("admin-round-badge");
@@ -21,6 +22,7 @@ const currentWinnerBanner = document.getElementById("current-winner-banner");
 const drawListEl = document.getElementById("draw-list");
 const pastWinnersTitle = document.getElementById("past-winners-title");
 const pastWinnersList = document.getElementById("past-winners-list");
+const resetDemoBtn = document.getElementById("reset-demo-btn");
 
 let currentState = null;
 let currentVotes = {};
@@ -89,6 +91,30 @@ hideBtn.addEventListener("click", async () => {
     clearInterval(countdownTimer);
     remainingSeconds = 0;
     alert("非公開処理に失敗しました");
+  } finally {
+    isBusy = false;
+    render();
+  }
+});
+
+resetDemoBtn.addEventListener("click", async () => {
+  if (isBusy) return;
+  const ok = confirm(
+    "【確認】全ラウンドの投票データと当選済みリストをすべて削除し、第1ラウンドの待機状態に戻しますか？"
+  );
+  if (!ok) return;
+
+  clearInterval(countdownTimer);
+  remainingSeconds = 0;
+  isBusy = true;
+  render();
+  try {
+    await resetAllDemoData(ROUND_IDS);
+    Object.keys(drawnWinners).forEach((k) => delete drawnWinners[k]);
+    alert("リセットが完了しました。第1ラウンドからやり直せます。");
+  } catch (e) {
+    console.error(e);
+    alert("リセット処理に失敗しました");
   } finally {
     isBusy = false;
     render();
@@ -168,6 +194,7 @@ function render() {
   // 2. 進行ボタン
   startBtn.disabled = currentState.phase !== "waiting" || isBusy;
   hideBtn.disabled = currentState.phase !== "voting" || isBusy;
+  resetDemoBtn.disabled = isBusy;
   hideBtn.textContent =
     currentState.phase === "hidden"
       ? `非公開中（締切まであと約 ${remainingSeconds} 秒）`
