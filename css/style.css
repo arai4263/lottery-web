@@ -1,0 +1,381 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans",
+    "Yu Gothic UI", sans-serif;
+  background: #f1f5f9;
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 共通パーツ */
+.container {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.container-wide {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  margin-bottom: 16px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #ffffff;
+  background: #4f46e5;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.btn:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-green { background: #16a34a; }
+.btn-orange { background: #ea580c; }
+.btn-outline {
+  background: #ffffff;
+  color: #334155;
+  border: 1.5px solid #cbd5e1;
+}
+
+.badge-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* 参加者画面 */
+.topbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar-title {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.id-chip {
+  background: #eef2ff;
+  color: #3730a3;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.input-field {
+  width: 100%;
+  padding: 14px;
+  font-size: 18px;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  margin: 12px 0 16px;
+}
+
+.status-banner {
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.status-waiting { background: #e2e8f0; color: #1e293b; }
+.status-voting  { background: #dcfce7; color: #166534; }
+.status-hidden  { background: #ffedd5; color: #9a3412; }
+.status-closed  { background: #e2e8f0; color: #334155; }
+.status-drawing { background: #f3e8ff; color: #6b21a8; }
+.status-winner  { background: #fef3c7; color: #92400e; }
+
+.prize-button {
+  width: 100%;
+  text-align: left;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: transform 0.1s, border-color 0.15s, background-color 0.15s;
+}
+
+.prize-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.prize-button.selected {
+  opacity: 1;
+  border-width: 3px;
+}
+
+.prize-info {
+  flex: 1;
+}
+
+.prize-name {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.prize-tag {
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* 管理者画面 */
+.admin-section-title {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.round-chip {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.round-chip.active {
+  background: #4f46e5;
+  color: #ffffff;
+  border-color: #4f46e5;
+}
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.draw-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.draw-row:last-child {
+  border-bottom: none;
+}
+
+.winner-chip {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* スクリーン画面（プロジェクター用ダークUI） */
+body.screen-body {
+  background: #0f172a;
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.screen-wrap {
+  min-height: 100vh;
+  padding: 32px 48px;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.screen-pill {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 12px 24px;
+  border-radius: 14px;
+  font-size: 28px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.screen-phase {
+  flex: 1;
+  text-align: center;
+  padding: 14px 24px;
+  border-radius: 14px;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.screen-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.screen-waiting-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.screen-waiting-card {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 24px;
+  border: 3px solid;
+  padding: 40px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.screen-ratio-item {
+  margin: 18px 0;
+}
+
+.screen-ratio-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 10px;
+}
+
+.screen-ratio-name {
+  flex: 1;
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.screen-ratio-pct {
+  font-size: 46px;
+  font-weight: 900;
+}
+
+.screen-bar-track {
+  width: 100%;
+  height: 46px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 23px;
+  overflow: hidden;
+}
+
+.screen-bar-fill {
+  height: 100%;
+  border-radius: 23px;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.screen-notice {
+  background: rgba(234, 88, 12, 0.25);
+  border: 2px solid #fb923c;
+  color: #fed7aa;
+  border-radius: 14px;
+  padding: 14px 20px;
+  font-size: 22px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.winner-stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+}
+
+.winner-box {
+  background: #ffffff;
+  color: #0f172a;
+  padding: 32px 72px;
+  border-radius: 28px;
+  font-size: clamp(64px, 12vw, 130px);
+  font-weight: 900;
+  letter-spacing: 6px;
+  margin-top: 24px;
+}
