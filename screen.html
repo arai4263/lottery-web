@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>寮祭 抽選会 - スクリーン</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="screen-body">
+  <!-- 通常・投票・結果ボード -->
+  <div id="board-stage" class="screen-wrap">
+    <header class="screen-header">
+      <div id="screen-round" class="screen-pill">第1ラウンド</div>
+      <div id="screen-phase" class="screen-phase" style="background: #475569;">
+        接続中...
+      </div>
+      <div id="screen-total" class="screen-pill hidden">投票数: 0 票</div>
+    </header>
+
+    <main id="screen-main" class="screen-main"></main>
+  </div>
+
+  <!-- 当選発表の大画面ステージ -->
+  <div id="winner-stage" class="winner-stage hidden">
+    <div id="winner-round" style="font-size: 28px; color: #cbd5e1; font-weight: 700;"></div>
+    <div
+      id="winner-prize"
+      style="margin-top: 16px; padding: 12px 36px; border-radius: 999px; font-size: 36px; font-weight: 800;"
+    ></div>
+    <div style="margin-top: 36px; font-size: 34px; font-weight: 800; color: #fde047;">
+      当選おめでとうございます！
+    </div>
+    <div id="winner-id" class="winner-box"></div>
+  </div>
+
+  <script type="module" src="./js/screen.js"></script>
+</body>
+</html>
