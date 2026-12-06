@@ -10,7 +10,6 @@ const firebaseConfig = {
   storageBucket: "seihoryo-lottery-app.firebasestorage.app",
   messagingSenderId: "699428483332",
   appId: "1:699428483332:web:f80d3cd888204f3e94a051",
-  measurementId: "G-7597KZSLQG
 };
 
 const app = initializeApp(firebaseConfig);
