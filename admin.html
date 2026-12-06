@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>抽選会 管理者パネル</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">抽選会 管理者パネル</div>
+    <div id="admin-round-badge" class="id-chip" style="cursor: default;">第1ラウンド</div>
+  </header>
+
+  <main class="container-wide">
+    <section class="card">
+      <div class="admin-section-title">1. ラウンド選択</div>
+      <div id="round-chips" class="chip-row"></div>
+    </section>
+
+    <section class="card">
+      <div class="admin-section-title">
+        <span>2. 進行操作</span>
+        <span id="phase-badge" class="id-chip" style="cursor: default;">読み込み中</span>
+      </div>
+      <div class="chip-row">
+        <button id="start-btn" class="btn btn-green">投票を開始する</button>
+        <button id="hide-btn" class="btn btn-orange">割合を非公開にする（5秒後に自動締切）</button>
+      </div>
+      <p id="hide-warning" class="hidden" style="color: #ea580c; font-size: 13px; margin-top: 10px;">
+        ※自動締切が完了するまで、この画面を閉じたり再読み込みしないでください。
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="admin-section-title">
+        <span>3. 現在の投票状況（最新データ）</span>
+        <span id="total-votes">合計 0 票</span>
+      </div>
+      <div id="vote-bars"></div>
+    </section>
+
+    <section class="card">
+      <div class="admin-section-title">4. 景品ごとの抽選（締切後に有効）</div>
+      <div id="current-winner-banner" class="status-banner status-drawing hidden"></div>
+      <div id="draw-list"></div>
+    </section>
+
+    <section class="card">
+      <div id="past-winners-title" class="admin-section-title">
+        5. 当選済み学籍番号（以降自動除外: 0 人）
+      </div>
+      <div id="past-winners-list" class="chip-row"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>
