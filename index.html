@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>寮祭 抽選会 - 投票</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- 学籍番号の入力画面 -->
+  <div id="entry-view" class="container hidden">
+    <div class="card" style="margin-top: 40px;">
+      <h1 style="font-size: 22px; text-align: center;">寮祭 抽選会</h1>
+      <p style="font-size: 13px; color: #64748b; text-align: center; margin-top: 8px;">
+        学籍番号を入力してください（端末に記憶され、次のラウンドでも使えます）
+      </p>
+      <input
+        id="student-id-input"
+        class="input-field"
+        type="text"
+        placeholder="例: S12345"
+        autocomplete="off"
+      />
+      <button id="join-btn" class="btn" style="width: 100%;">参加する</button>
+    </div>
+  </div>
+
+  <!-- 投票リモコン画面 -->
+  <div id="vote-view" class="hidden">
+    <header class="topbar">
+      <div id="round-title" class="topbar-title">第1ラウンド</div>
+      <button id="edit-id-btn" class="id-chip" title="学籍番号を変更"></button>
+    </header>
+
+    <main class="container">
+      <div id="status-banner" class="status-banner status-waiting">
+        読み込み中...
+      </div>
+
+      <div id="past-winner-card" class="card hidden" style="text-align: center; padding: 32px 20px;">
+        <div style="font-size: 48px;">🏆</div>
+        <h2 style="margin-top: 12px;">おめでとうございます！</h2>
+        <p style="color: #64748b; margin-top: 8px;">
+          すでに景品に当選しているため、以降のラウンドには投票できません。<br />
+          引き続き抽選会をお楽しみください！
+        </p>
+      </div>
+
+      <div id="prize-list"></div>
+    </main>
+  </div>
+
+  <script type="module" src="./js/participant.js"></script>
+</body>
+</html>
