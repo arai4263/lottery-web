@@ -10,6 +10,15 @@ import {
   resetAllDemoData
 } from "./lottery-service.js";
 
+const ADMIN_PASSCODE = "seihoryo";
+const AUTH_SESSION_KEY = "lottery_admin_authenticated";
+
+const authGate = document.getElementById("auth-gate");
+const adminApp = document.getElementById("admin-app");
+const passcodeInput = document.getElementById("admin-passcode-input");
+const authSubmitBtn = document.getElementById("auth-submit-btn");
+const authError = document.getElementById("auth-error");
+
 const adminRoundBadge = document.getElementById("admin-round-badge");
 const roundChips = document.getElementById("round-chips");
 const phaseBadge = document.getElementById("phase-badge");
@@ -31,6 +40,7 @@ let unsubscribeVotes = null;
 let isBusy = false;
 let countdownTimer = null;
 let remainingSeconds = 0;
+let isAppStarted = false;
 
 // 再抽選の誤タップ防止（キー: "round1:A"）
 const drawnWinners = {};
@@ -42,6 +52,33 @@ const PHASE_LABELS = {
   closed: "投票締切済み（抽選待機）",
   drawing: "抽選発表中"
 };
+
+function unlockAdminPanel() {
+  authGate.classList.add("hidden");
+  adminApp.classList.remove("hidden");
+  if (!isAppStarted) {
+    isAppStarted = true;
+    startAdminListeners();
+  }
+}
+
+function handlePasscodeSubmit() {
+  const entered = passcodeInput.value.trim();
+  if (entered === ADMIN_PASSCODE) {
+    sessionStorage.setItem(AUTH_SESSION_KEY, "true");
+    authError.classList.add("hidden");
+    unlockAdminPanel();
+  } else {
+    authError.classList.remove("hidden");
+    passcodeInput.value = "";
+    passcodeInput.focus();
+  }
+}
+
+authSubmitBtn.addEventListener("click", handlePasscodeSubmit);
+passcodeInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") handlePasscodeSubmit();
+});
 
 function ensureVotesWatcher(roundId) {
   if (watchedRoundId === roundId) return;
@@ -221,6 +258,7 @@ function render() {
     dot.className = "badge-circle";
     dot.style.width = "26px";
     dot.style.height = "26px";
+    dot.style.borderRadius = "8px";
     dot.style.fontSize = "13px";
     dot.style.backgroundColor = prize.color;
     dot.textContent = prize.id;
@@ -288,13 +326,14 @@ function render() {
     title.textContent = prize.name;
     const sub = document.createElement("div");
     sub.style.fontSize = "13px";
-    sub.style.color = "#64748b";
+    sub.style.color = "#4b666b";
     sub.textContent = winner ? `当選確定: ${winner}` : `抽選対象: ${eligibleCount} 人`;
     info.append(title, sub);
 
     const btn = document.createElement("button");
     btn.className = "btn";
-    btn.style.backgroundColor = prize.color;
+    btn.style.background = prize.color;
+    btn.style.boxShadow = "none";
     btn.textContent = winner ? "抽選済み" : "抽選する";
     btn.disabled = !isDrawPhase || Boolean(winner) || eligibleCount === 0 || isBusy;
     btn.addEventListener("click", () => handleDraw(prize));
@@ -308,7 +347,8 @@ function render() {
   pastWinnersList.innerHTML = "";
   if (currentState.pastWinners.length === 0) {
     const empty = document.createElement("span");
-    empty.style.color = "#64748b";
+    empty.style.color = "#4b666b";
+    empty.style.fontSize = "13px";
     empty.textContent = "まだ当選者はいません";
     pastWinnersList.appendChild(empty);
   } else {
@@ -321,14 +361,23 @@ function render() {
   }
 }
 
-watchEventState(
-  (state) => {
-    currentState = state;
-    ensureVotesWatcher(state.currentRoundId);
-    render();
-  },
-  (err) => {
-    console.error(err);
-    phaseBadge.textContent = "通信エラー";
-  }
-);
+function startAdminListeners() {
+  watchEventState(
+    (state) => {
+      currentState = state;
+      ensureVotesWatcher(state.currentRoundId);
+      render();
+    },
+    (err) => {
+      console.error(err);
+      phaseBadge.textContent = "通信エラー";
+    }
+  );
+}
+
+// 初期化：同一セッション内で認証済みならスキップ
+if (sessionStorage.getItem(AUTH_SESSION_KEY) === "true") {
+  unlockAdminPanel();
+} else {
+  passcodeInput.focus();
+}
