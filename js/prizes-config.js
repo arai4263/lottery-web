@@ -8,19 +8,19 @@ export const ROUND_LABELS = {
 
 export const ROUND_PRIZES = {
   round1: [
-    { id: "A", name: "第1R 景品A", color: "#ef4444" },
-    { id: "B", name: "第1R 景品B", color: "#3b82f6" },
-    { id: "C", name: "第1R 景品C", color: "#22c55e" }
+    { id: "A", name: "ルームソックス", color: "#ef4444" },
+    { id: "B", name: "静ゴロー", color: "#3b82f6" },
+    { id: "C", name: "筋膜ローラー", color: "#22c55e" }
   ],
   round2: [
-    { id: "A", name: "第2R 景品A", color: "#ef4444" },
-    { id: "B", name: "第2R 景品B", color: "#3b82f6" },
-    { id: "C", name: "第2R 景品C", color: "#22c55e" }
+    { id: "A", name: "プロテイン", color: "#ef4444" },
+    { id: "B", name: "スタバチケット 1000円分", color: "#3b82f6" },
+    { id: "C", name: "リンドロール", color: "#22c55e" }
   ],
   round3: [
-    { id: "A", name: "第3R 景品A", color: "#ef4444" },
-    { id: "B", name: "第3R 景品B", color: "#3b82f6" },
-    { id: "C", name: "第3R 景品C", color: "#22c55e" }
+    { id: "A", name: "ヘッドホン", color: "#ef4444" },
+    { id: "B", name: "Amazonギフトカード 2000円分", color: "#3b82f6" },
+    { id: "C", name: "ホットプレート", color: "#22c55e" }
   ]
 };
 
